@@ -1,0 +1,1062 @@
+{
+	"info": {
+		"_postman_id": "a78f4be9-b44c-4269-8daa-f0c5e85c985f",
+		"name": "Apigee Version(Rancher))",
+		"description": "api.corp.intranet",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "8165119"
+	},
+	"item": [
+		{
+			"name": "cllitechmappingmanager",
+			"item": []
+		},
+		{
+			"name": "bswDispatch/version",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "fkucexyUxYyTPMTcLbkrb9RD",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "dispsvc3",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api-test2.test.intranet/Application/v1/Dispatch-services/bswDispatch/version",
+					"protocol": "https",
+					"host": [
+						"api-test2",
+						"test",
+						"intranet"
+					],
+					"path": [
+						"Application",
+						"v1",
+						"Dispatch-services",
+						"bswDispatch",
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "appointment/version",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "fkucexyUxYyTPMTcLbkrb9RD",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "dispsvc3",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api-test2.test.intranet/Application/v1/Dispatch-services/appointment/version",
+					"protocol": "https",
+					"host": [
+						"api-test2",
+						"test",
+						"intranet"
+					],
+					"path": [
+						"Application",
+						"v1",
+						"Dispatch-services",
+						"appointment",
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "taskStatusUpdate/version",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "fkucexyUxYyTPMTcLbkrb9RD",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "dispsvc3",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api-test2.test.intranet/Application/v1/Dispatch-services/taskStatusUpdate/version",
+					"protocol": "https",
+					"host": [
+						"api-test2",
+						"test",
+						"intranet"
+					],
+					"path": [
+						"Application",
+						"v1",
+						"Dispatch-services",
+						"taskStatusUpdate",
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "clickConvertedArea/version",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "fkucexyUxYyTPMTcLbkrb9RD",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "dispsvc3",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api-test2.test.intranet/Application/v1/Dispatch-services/clickConvertedArea/version",
+					"protocol": "https",
+					"host": [
+						"api-test2",
+						"test",
+						"intranet"
+					],
+					"path": [
+						"Application",
+						"v1",
+						"Dispatch-services",
+						"clickConvertedArea",
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "info/version",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "fkucexyUxYyTPMTcLbkrb9RD",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "dispsvc3",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api-test2.test.intranet/Application/v1/Dispatch-services/info/version",
+					"protocol": "https",
+					"host": [
+						"api-test2",
+						"test",
+						"intranet"
+					],
+					"path": [
+						"Application",
+						"v1",
+						"Dispatch-services",
+						"info",
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "jobAssignedEvent/version",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "fkucexyUxYyTPMTcLbkrb9RD",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "dispsvc3",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api-test2.test.intranet/Application/v1/Dispatch-services/jobAssignedEvent/version",
+					"protocol": "https",
+					"host": [
+						"api-test2",
+						"test",
+						"intranet"
+					],
+					"path": [
+						"Application",
+						"v1",
+						"Dispatch-services",
+						"jobAssignedEvent",
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "jobVersion",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "fkucexyUxYyTPMTcLbkrb9RD",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "dispsvc3",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api-test2.test.intranet/Application/v1/Dispatch-services/jobVersion",
+					"protocol": "https",
+					"host": [
+						"api-test2",
+						"test",
+						"intranet"
+					],
+					"path": [
+						"Application",
+						"v1",
+						"Dispatch-services",
+						"jobVersion"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "status/version",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "fkucexyUxYyTPMTcLbkrb9RD",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "dispsvc3",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api-test2.centurylink.com/Application/v1/Dispatch-services/status/version",
+					"protocol": "https",
+					"host": [
+						"api-test2",
+						"centurylink",
+						"com"
+					],
+					"path": [
+						"Application",
+						"v1",
+						"Dispatch-services",
+						"status",
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "appointmentManagement/version",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "fkucexyUxYyTPMTcLbkrb9RD",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "dispsvc3",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api-test2.centurylink.com/Application/v1/Dispatch-services/appointmentManagement/version",
+					"protocol": "https",
+					"host": [
+						"api-test2",
+						"centurylink",
+						"com"
+					],
+					"path": [
+						"Application",
+						"v1",
+						"Dispatch-services",
+						"appointmentManagement",
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "dispatchCoordinator/version",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "fkucexyUxYyTPMTcLbkrb9RD",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "dispsvc3",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api.centurylink.com/Consumer/v1/Dispatch/dispatchCoordinator/version",
+					"protocol": "https",
+					"host": [
+						"api",
+						"centurylink",
+						"com"
+					],
+					"path": [
+						"Consumer",
+						"v1",
+						"Dispatch",
+						"dispatchCoordinator",
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "dispatchoutage/version",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "86Gv8qvS",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "DISPAPP",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api.lumen.com/Consumer/v1/Dispatch/dispatchOutage/version",
+					"protocol": "https",
+					"host": [
+						"api",
+						"lumen",
+						"com"
+					],
+					"path": [
+						"Consumer",
+						"v1",
+						"Dispatch",
+						"dispatchOutage",
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "TechjobListClick/version",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "fkucexyUxYyTPMTcLbkrb9RD",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "dispsvc3",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"cuid\": \"AB50439\",\r\n    \"startDate\": \"06-28-2025\",\r\n    \"finishDate\" : \"06-24-2025\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://api.corp.intranet/Application/v1/Dispatch-services/techJobListClick/jobList",
+					"protocol": "https",
+					"host": [
+						"api",
+						"corp",
+						"intranet"
+					],
+					"path": [
+						"Application",
+						"v1",
+						"Dispatch-services",
+						"techJobListClick",
+						"jobList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "selfassign/version",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "fkucexyUxYyTPMTcLbkrb9RD",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "dispsvc3",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"cuid\": \"AB50439\",\r\n    \"startDate\": \"06-28-2025\",\r\n    \"finishDate\" : \"06-24-2025\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://api.corp.intranet/Application/v1/Dispatch-services/selfAssign/version",
+					"protocol": "https",
+					"host": [
+						"api",
+						"corp",
+						"intranet"
+					],
+					"path": [
+						"Application",
+						"v1",
+						"Dispatch-services",
+						"selfAssign",
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "dispatchjobs/version",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://dispatchjobs-test2.kubeodc-test.corp.intranet/DispatchJobs/DispatchJobs/version",
+					"protocol": "http",
+					"host": [
+						"dispatchjobs-test2",
+						"kubeodc-test",
+						"corp",
+						"intranet"
+					],
+					"path": [
+						"DispatchJobs",
+						"DispatchJobs",
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Info text",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "internal:\r\napi-test2.test.intranet\r\napi.corp.intranet\r\n\r\nexternal:\r\napi-test2.lumen.com\r\napi.lumen.com\r\n\r\nconsumer:\r\nhttps://api-test2.lumen.com/Consumer/v1/Dispatch/tnHistoryService",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "DispatchTask/version",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "fkucexyUxYyTPMTcLbkrb9RD",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "dispsvc3",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api-test2.test.intranet/Consumer/v1/Dispatch/dispatchTask/version",
+					"protocol": "https",
+					"host": [
+						"api-test2",
+						"test",
+						"intranet"
+					],
+					"path": [
+						"Consumer",
+						"v1",
+						"Dispatch",
+						"dispatchTask",
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "techVehicleInfo",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api-test2.test.intranet/Application/v1/Dispatch-services/techVehicleInfo/version",
+					"protocol": "https",
+					"host": [
+						"api-test2",
+						"test",
+						"intranet"
+					],
+					"path": [
+						"Application",
+						"v1",
+						"Dispatch-services",
+						"techVehicleInfo",
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "techLocation",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api-test2.test.intranet/Application/v1/Dispatch-services/techLocation/TechnicianLocation/version",
+					"protocol": "https",
+					"host": [
+						"api-test2",
+						"test",
+						"intranet"
+					],
+					"path": [
+						"Application",
+						"v1",
+						"Dispatch-services",
+						"techLocation",
+						"TechnicianLocation",
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "polldslamproxy",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api-test2.test.intranet/Application/v1/Dispatch-services/polldslamproxy/version",
+					"protocol": "https",
+					"host": [
+						"api-test2",
+						"test",
+						"intranet"
+					],
+					"path": [
+						"Application",
+						"v1",
+						"Dispatch-services",
+						"polldslamproxy",
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "dispatchTechPhoneAlive",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api-test2.test.intranet/Consumer/v1/Dispatch-services/dispatchTechPhoneAlive/version",
+					"protocol": "https",
+					"host": [
+						"api-test2",
+						"test",
+						"intranet"
+					],
+					"path": [
+						"Consumer",
+						"v1",
+						"Dispatch-services",
+						"dispatchTechPhoneAlive",
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "dispatchlookup",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api-test2.test.intranet/Consumer/v1/Dispatch/dispatchLookup/version",
+					"protocol": "https",
+					"host": [
+						"api-test2",
+						"test",
+						"intranet"
+					],
+					"path": [
+						"Consumer",
+						"v1",
+						"Dispatch",
+						"dispatchLookup",
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "dispatchupdate/version",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api-test2.test.intranet/Consumer/v1/Dispatch/dispatchUpdate/version",
+					"protocol": "https",
+					"host": [
+						"api-test2",
+						"test",
+						"intranet"
+					],
+					"path": [
+						"Consumer",
+						"v1",
+						"Dispatch",
+						"dispatchUpdate",
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "techNonAvailabilityCoordinator/version",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api-test1.lumen.com/Consumer/v1/Dispatch/techNonAvailabilityCoordinator/version",
+					"protocol": "https",
+					"host": [
+						"api-test1",
+						"lumen",
+						"com"
+					],
+					"path": [
+						"Consumer",
+						"v1",
+						"Dispatch",
+						"techNonAvailabilityCoordinator",
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "DispatchMiscellaneous/version",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api-test2.lumen.com/Consumer/v1/Dispatch/dispatchMiscellaneous/version",
+					"protocol": "https",
+					"host": [
+						"api-test2",
+						"lumen",
+						"com"
+					],
+					"path": [
+						"Consumer",
+						"v1",
+						"Dispatch",
+						"dispatchMiscellaneous",
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "clliTechMapping/version",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api-test2.lumen.com//Consumer/v1/Dispatch/clliTechMapping/version",
+					"protocol": "https",
+					"host": [
+						"api-test2",
+						"lumen",
+						"com"
+					],
+					"path": [
+						"",
+						"Consumer",
+						"v1",
+						"Dispatch",
+						"clliTechMapping",
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "dispatchcrew/version",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "fkucexyUxYyTPMTcLbkrb9RD",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "dispsvc3",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text",
+						"disabled": true
+					},
+					{
+						"key": "bswServiceEndpoints",
+						"value": "",
+						"type": "text"
+					},
+					{
+						"key": "bswServiceEndpoints",
+						"value": "",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\":\"SMOLENA\",\r\n    \"startDate\":\"2025-08-20\",\r\n    \"endDate\":\"2025-08-21\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://dispatchcrew-test2.rke-odc-test.corp.intranet/dispatchCrew/version",
+					"protocol": "https",
+					"host": [
+						"dispatchcrew-test2",
+						"rke-odc-test",
+						"corp",
+						"intranet"
+					],
+					"path": [
+						"dispatchCrew",
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "tnhistory/version",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"serviceTN\": \"2392830863\",\r\n    \"lookupType\": \"History\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://tnhistoryservice-test2.rke-odc-test.corp.intranet/dispatch/tnlookup/version",
+					"protocol": "http",
+					"host": [
+						"tnhistoryservice-test2",
+						"rke-odc-test",
+						"corp",
+						"intranet"
+					],
+					"path": [
+						"dispatch",
+						"tnlookup",
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "tnhistory/apigeetesting",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "username",
+							"value": "dispapp",
+							"type": "string"
+						},
+						{
+							"key": "password",
+							"value": "86Gv8qvS",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"serviceTN\": \"2392830863\",\r\n    \"lookupType\": \"History\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://api-test2.lumen.com/Consumer/v1/Dispatch/tnHistoryService",
+					"protocol": "https",
+					"host": [
+						"api-test2",
+						"lumen",
+						"com"
+					],
+					"path": [
+						"Consumer",
+						"v1",
+						"Dispatch",
+						"tnHistoryService"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "geomapping/apigeeurl check",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "username",
+							"value": "dispapp",
+							"type": "string"
+						},
+						{
+							"key": "password",
+							"value": "86Gv8qvS",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"callingSystem\": \"Test\",\r\n    \"wireCenter\": \"BALYCOMA\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://api-test2.test.intranet/Application/v1/Dispatch-services/geoMapping/gpsDetailsByWc",
+					"protocol": "https",
+					"host": [
+						"api-test2",
+						"test",
+						"intranet"
+					],
+					"path": [
+						"Application",
+						"v1",
+						"Dispatch-services",
+						"geoMapping",
+						"gpsDetailsByWc"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
