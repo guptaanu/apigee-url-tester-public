@@ -6,8 +6,7 @@ function App() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [response, setResponse] = useState('');
-  const [selectedUrl, setSelectedUrl] = useState('');
-  const [selectedEndpoint, setSelectedEndpoint] = useState(null);
+
   const [selectedEnvironment, setSelectedEnvironment] = useState('');
   const [endpointFilter, setEndpointFilter] = useState('');
   const [selectAll, setSelectAll] = useState(false);
@@ -90,7 +89,6 @@ function App() {
       
       setEndpoints(urls);
       setResponse('');
-      setSelectedUrl('');
       setEndpointFilter('');
       setSelectAll(false);
       setIndividualResults({});
@@ -142,114 +140,6 @@ function App() {
     } catch (error) {
       setResponse('Error parsing JSON file: ' + error.message);
     }
-  };
-
-  // Run all endpoints
-  const runAllEndpoints = async () => {
-    if (!endpoints.length) {
-      setResponse('No endpoints available to run.');
-      return;
-    }
-
-    setResponse('Running all endpoints...\n\n');
-
-    const results = [];
-    
-    for (let i = 0; i < endpoints.length; i++) {
-      const endpoint = endpoints[i];
-      
-      try {
-        setResponse(prev => prev + `[${i + 1}/${endpoints.length}] Testing: ${endpoint.name}\n`);
-        
-        const headers = new Headers();
-        
-        // Add basic auth if username and password are provided
-        if (username && password) {
-          headers.set('Authorization', 'Basic ' + btoa(`${username}:${password}`));
-        }
-        
-        // Add content type for requests with body
-        if (endpoint.body && (endpoint.method === 'POST' || endpoint.method === 'PUT')) {
-          headers.set('Content-Type', 'application/json');
-        }
-        
-        // Add any additional headers from Postman
-        if (endpoint.headers && endpoint.headers.length > 0) {
-          endpoint.headers.forEach(header => {
-            if (header.key && header.value && !header.disabled) {
-              headers.set(header.key, header.value);
-            }
-          });
-        }
-        
-        const options = {
-          method: endpoint.method,
-          headers,
-          mode: 'cors'
-        };
-        
-        // Add body for POST/PUT requests
-        if (endpoint.body && (endpoint.method === 'POST' || endpoint.method === 'PUT')) {
-          options.body = endpoint.body;
-        }
-        
-        const res = await fetch(endpoint.url, options);
-        const contentType = res.headers.get('content-type');
-        
-        let data;
-        if (contentType && contentType.includes('application/json')) {
-          data = await res.json();
-          data = JSON.stringify(data, null, 2);
-        } else {
-          data = await res.text();
-        }
-        
-        const result = {
-          endpoint: endpoint,
-          status: res.status,
-          statusText: res.statusText,
-          data: data,
-          success: res.ok
-        };
-        
-        results.push(result);
-        
-      } catch (err) {
-        const result = {
-          endpoint: endpoint,
-          status: 'ERROR',
-          statusText: err.message,
-          data: 'Failed to connect',
-          success: false
-        };
-        
-        results.push(result);
-      }
-    }
-    
-    // Generate summary response
-    const successful = results.filter(r => r.success).length;
-    const failed = results.length - successful;
-    
-    let summaryResponse = `\n=== EXECUTION SUMMARY ===\n`;
-    summaryResponse += `Total Endpoints: ${results.length}\n`;
-    summaryResponse += `Successful: ${successful}\n`;
-    summaryResponse += `Failed: ${failed}\n\n`;
-    
-    summaryResponse += `=== DETAILED RESULTS ===\n\n`;
-    
-    results.forEach((result, index) => {
-      const status = result.success ? '✅' : '❌';
-      summaryResponse += `${status} [${index + 1}] ${result.endpoint.name} (${result.endpoint.method})\n`;
-      summaryResponse += `    Status: ${result.status} ${result.statusText}\n`;
-      summaryResponse += `    URL: ${result.endpoint.url}\n`;
-      if (!result.success) {
-        summaryResponse += `    Error: ${result.data}\n`;
-      }
-      summaryResponse += `\n`;
-    });
-    
-    setResponse(summaryResponse);
   };
 
   // Run individual endpoint from table
@@ -343,7 +233,7 @@ function App() {
 
     try {
       // Validate URL
-      const urlObj = new URL(newService.url);
+      new URL(newService.url);
       
       // Parse headers if provided
       let parsedHeaders = [];
@@ -765,11 +655,6 @@ function App() {
                 style={{ padding: '10px', fontSize: '16px', minWidth: '200px' }}
               />
             </div>
-            {selectedEndpoint && selectedEndpoint.auth && selectedEndpoint.auth.type === 'basic' && (
-              <p style={{ color: 'green', margin: '5px 0' }}>
-                ✓ Credentials pre-filled from Postman collection
-              </p>
-            )}
           </div>
         </>
       )}
@@ -1284,26 +1169,6 @@ function App() {
             }}>
               <h4>No services executed yet</h4>
               <p>Use the table view to execute individual services and see results here.</p>
-            </div>
-          )}
-        </div>
-      )}
-      
-      {selectedEndpoint && !selectAll && (
-        <div className="section endpoint-details">
-          <h3>Selected Endpoint Details:</h3>
-          <p><strong>Name:</strong> {selectedEndpoint.name}</p>
-          <p><strong>Method:</strong> {selectedEndpoint.method}</p>
-          <p><strong>URL:</strong> {selectedEndpoint.url}</p>
-          {selectedEnvironment && (
-            <p><strong>Environment:</strong> <span className="success-message">{selectedEnvironment}</span></p>
-          )}
-          {selectedEndpoint.body && (
-            <div>
-              <strong>Request Body:</strong>
-              <pre style={{ backgroundColor: '#fff', padding: '10px', borderRadius: '4px', overflow: 'auto' }}>
-                {selectedEndpoint.body}
-              </pre>
             </div>
           )}
         </div>
