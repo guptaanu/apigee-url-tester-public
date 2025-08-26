@@ -5,9 +5,10 @@ A React-based web application for testing Apigee URLs from Postman collections w
 ## 🚀 Quick Access
 
 ### Live Demo (Recommended)
-**Web Application**: [https://centurylink.github.io/DS-ApigeeUrlTester](https://centurylink.github.io/DS-ApigeeUrlTester)
+**Web Application**: [https://congenial-adventure-jn27588.pages.github.io/DS-ApigeeUrlTester/](https://congenial-adventure-jn27588.pages.github.io/DS-ApigeeUrlTester/)
 
 *Simply open the link above in your browser - no installation required!*
+*Last updated: August 26, 2025*
 
 ### Developer Access
 **Repository**: [https://github.com/CenturyLink/DS-ApigeeUrlTester.git](https://github.com/CenturyLink/DS-ApigeeUrlTester.git)
