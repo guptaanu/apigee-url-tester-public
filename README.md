@@ -1,70 +1,78 @@
-# Getting Started with Create React App
+# DS-ApigeeUrlTester
+
+A React-based web application for testing Apigee URLs from Postman collections with basic authentication support.
+
+## Features
+
+- **Postman Collection Import**: Load and parse Postman collection JSON files
+- **Environment Management**: Individual environment selection per service
+- **Bulk Operations**: Execute multiple endpoints simultaneously
+- **Authentication Support**: Basic authentication with username/password
+- **Advanced Table View**: Sortable columns, status filtering, pagination
+- **Modal Editing**: Edit service details in a user-friendly popup interface
+- **Search Functionality**: Find services quickly with integrated search
+- **Professional UI**: Modern, responsive design with loading indicators
+
+## Getting Started
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
-## Available Scripts
+### Prerequisites
 
-In the project directory, you can run:
+- Node.js (version 14 or higher)
+- npm or yarn
 
-### `npm start`
+### Installation
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+1. Clone the repository:
+```bash
+git clone https://github.com/CenturyLink/DS-ApigeeUrlTester.git
+cd DS-ApigeeUrlTester
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+2. Install dependencies:
+```bash
+npm install
+```
 
-### `npm test`
+3. Start the development server:
+```bash
+npm start
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The app will open at [http://localhost:3000](http://localhost:3000).
 
-### `npm run build`
+### Usage
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. **Upload Postman Collection**: Click "Choose File" and select your Postman collection JSON file
+2. **Configure Services**: The app will automatically parse your collection and display all endpoints
+3. **Set Authentication**: Enter username and password for basic authentication
+4. **Select Environment**: Choose the appropriate environment for each service individually
+5. **Execute Tests**: Use individual "Execute" buttons or bulk operations to test your APIs
+6. **View Results**: Check response status, timing, and detailed response data
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Available Scripts
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- `npm start` - Runs the app in development mode
+- `npm test` - Launches the test runner
+- `npm run build` - Builds the app for production
+- `npm run eject` - Ejects from Create React App (one-way operation)
 
-### `npm run eject`
+## Technical Stack
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- **Frontend**: React 18.2
+- **Styling**: CSS3 with modern features (gradients, animations, modals)
+- **HTTP Client**: Fetch API with CORS support
+- **Authentication**: Basic Auth implementation
+- **State Management**: React Hooks (useState, useEffect)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Contributing
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Submit a pull request
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## License
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This project is part of CenturyLink's internal tooling.
