@@ -7,14 +7,10 @@ function App() {
   const [password, setPassword] = useState('');
   const [response, setResponse] = useState('');
   const [selectedUrl, setSelectedUrl] = useState('');
-  const [loading, setLoading] = useState(false);
   const [selectedEndpoint, setSelectedEndpoint] = useState(null);
   const [selectedEnvironment, setSelectedEnvironment] = useState('');
   const [endpointFilter, setEndpointFilter] = useState('');
-  const [showEndpointDropdown, setShowEndpointDropdown] = useState(false);
   const [selectAll, setSelectAll] = useState(false);
-  const [runningAll, setRunningAll] = useState(false);
-  const [allResults, setAllResults] = useState([]);
   const [viewMode, setViewMode] = useState('cards'); // 'cards' or 'table'
   const [executingEndpoint, setExecutingEndpoint] = useState(null);
   const [individualResults, setIndividualResults] = useState({});
@@ -46,7 +42,7 @@ function App() {
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        setShowEndpointDropdown(false);
+        // Dropdown closed
       }
     };
 
@@ -96,9 +92,7 @@ function App() {
       setResponse('');
       setSelectedUrl('');
       setEndpointFilter('');
-      setShowEndpointDropdown(false);
       setSelectAll(false);
-      setAllResults([]);
       setIndividualResults({});
       setViewMode('cards');
       setShowAddForm(false);
@@ -150,53 +144,6 @@ function App() {
     }
   };
 
-  // Handle endpoint selection
-  const handleEndpointSelection = (endpoint) => {
-    setSelectedUrl(endpoint.url);
-    setSelectedEndpoint(endpoint);
-    setEndpointFilter(`${endpoint.name} (${endpoint.method}) - ${endpoint.url}`);
-    setShowEndpointDropdown(false);
-    
-    // Pre-fill credentials if they exist in the Postman collection
-    if (endpoint && endpoint.auth && endpoint.auth.type === 'basic') {
-      const basicAuth = endpoint.auth.basic || [];
-      const user = basicAuth.find(item => item.key === 'username');
-      const pass = basicAuth.find(item => item.key === 'password');
-      
-      if (user) setUsername(user.value || '');
-      if (pass) setPassword(pass.value || '');
-    }
-  };
-
-  // Handle endpoint filter change
-  const handleEndpointFilterChange = (e) => {
-    const value = e.target.value;
-    setEndpointFilter(value);
-    setShowEndpointDropdown(value.length > 0);
-    
-    // Clear selection if input is cleared
-    if (value === '') {
-      setSelectedUrl('');
-      setSelectedEndpoint(null);
-    }
-  };
-
-  // Handle "Select All" toggle
-  const handleSelectAllToggle = () => {
-    setSelectAll(!selectAll);
-    if (!selectAll) {
-      // When selecting all, clear individual selection
-      setSelectedUrl('');
-      setSelectedEndpoint(null);
-      setEndpointFilter('Select All Endpoints');
-      setShowEndpointDropdown(false);
-    } else {
-      // When deselecting all, clear the filter
-      setEndpointFilter('');
-      setAllResults([]);
-    }
-  };
-
   // Run all endpoints
   const runAllEndpoints = async () => {
     if (!endpoints.length) {
@@ -204,8 +151,6 @@ function App() {
       return;
     }
 
-    setRunningAll(true);
-    setAllResults([]);
     setResponse('Running all endpoints...\n\n');
 
     const results = [];
@@ -281,9 +226,6 @@ function App() {
         results.push(result);
       }
     }
-    
-    setAllResults(results);
-    setRunningAll(false);
     
     // Generate summary response
     const successful = results.filter(r => r.success).length;
@@ -786,115 +728,6 @@ function App() {
       endpoint.url.toLowerCase().includes(searchText)
     );
   });
-
-  // Handle environment change
-  const handleEnvironmentChange = (e) => {
-    const newEnv = e.target.value;
-    setSelectedEnvironment(newEnv);
-    
-    // Update all endpoint URLs with new environment
-    const updatedEndpoints = endpoints.map(endpoint => {
-      try {
-        const urlObj = new URL(endpoint.originalUrl);
-        urlObj.hostname = newEnv;
-        return {
-          ...endpoint,
-          url: urlObj.toString()
-        };
-      } catch {
-        return endpoint; // Keep original if URL parsing fails
-      }
-    });
-    
-    setEndpoints(updatedEndpoints);
-    
-    // Update selected URL if one is selected
-    if (selectedUrl) {
-      try {
-        const urlObj = new URL(selectedUrl);
-        urlObj.hostname = newEnv;
-        setSelectedUrl(urlObj.toString());
-        
-        // Update selected endpoint
-        const updatedSelectedEndpoint = updatedEndpoints.find(ep => ep.url === urlObj.toString());
-        setSelectedEndpoint(updatedSelectedEndpoint);
-        
-        // Update filter text with new URL
-        if (updatedSelectedEndpoint) {
-          setEndpointFilter(`${updatedSelectedEndpoint.name} (${updatedSelectedEndpoint.method}) - ${updatedSelectedEndpoint.url}`);
-        }
-      } catch {
-        // Keep original if URL parsing fails
-      }
-    }
-  };
-
-  // Run selected API
-  const runApi = async () => {
-    if (selectAll) {
-      await runAllEndpoints();
-      return;
-    }
-    
-    if (!selectedUrl || !selectedEndpoint) {
-      setResponse('Please select an endpoint first.');
-      return;
-    }
-    
-    setLoading(true);
-    setResponse('Sending request...');
-    
-    try {
-      const headers = new Headers();
-      
-      // Add basic auth if username and password are provided
-      if (username && password) {
-        headers.set('Authorization', 'Basic ' + btoa(`${username}:${password}`));
-      }
-      
-      // Add content type for requests with body
-      if (selectedEndpoint.body && (selectedEndpoint.method === 'POST' || selectedEndpoint.method === 'PUT')) {
-        headers.set('Content-Type', 'application/json');
-      }
-      
-      // Add any additional headers from Postman
-      if (selectedEndpoint.headers && selectedEndpoint.headers.length > 0) {
-        selectedEndpoint.headers.forEach(header => {
-          if (header.key && header.value && !header.disabled) {
-            headers.set(header.key, header.value);
-          }
-        });
-      }
-      
-      const options = {
-        method: selectedEndpoint.method,
-        headers,
-        mode: 'cors'
-      };
-      
-      // Add body for POST/PUT requests
-      if (selectedEndpoint.body && (selectedEndpoint.method === 'POST' || selectedEndpoint.method === 'PUT')) {
-        options.body = selectedEndpoint.body;
-      }
-      
-      const res = await fetch(selectedEndpoint.url, options);
-      const contentType = res.headers.get('content-type');
-      
-      let data;
-      if (contentType && contentType.includes('application/json')) {
-        data = await res.json();
-        data = JSON.stringify(data, null, 2);
-      } else {
-        data = await res.text();
-      }
-      
-      setResponse(`Status: ${res.status} ${res.statusText}\n\n${data}`);
-    } catch (err) {
-      setResponse('Error: ' + err.message + '\n\nNote: This might be a CORS issue. For production use, consider setting up a backend proxy.');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   return (
     <div className="App" style={{ padding: '20px', maxWidth: '1400px', margin: '0 auto' }}>
