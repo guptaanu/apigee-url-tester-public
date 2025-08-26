@@ -2,6 +2,16 @@
 
 A React-based web application for testing Apigee URLs from Postman collections with basic authentication support.
 
+## 🚀 Quick Access
+
+### Live Demo (Recommended)
+**Web Application**: [https://centurylink.github.io/DS-ApigeeUrlTester](https://centurylink.github.io/DS-ApigeeUrlTester)
+
+*Simply open the link above in your browser - no installation required!*
+
+### Developer Access
+**Repository**: [https://github.com/CenturyLink/DS-ApigeeUrlTester.git](https://github.com/CenturyLink/DS-ApigeeUrlTester.git)
+
 ## Features
 
 - **Postman Collection Import**: Load and parse Postman collection JSON files
@@ -15,6 +25,16 @@ A React-based web application for testing Apigee URLs from Postman collections w
 
 ## Getting Started
 
+### For End Users (Recommended)
+**Just use the web app**: [https://centurylink.github.io/DS-ApigeeUrlTester](https://centurylink.github.io/DS-ApigeeUrlTester)
+
+No installation needed! Simply:
+1. Open the link above
+2. Upload your Postman collection JSON file
+3. Enter your authentication credentials
+4. Start testing your APIs
+
+### For Developers
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
 ### Prerequisites
