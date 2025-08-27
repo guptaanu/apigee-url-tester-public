@@ -35,6 +35,8 @@ function App() {
   const [editingIndex, setEditingIndex] = useState(null);
   const [serviceEnvironments, setServiceEnvironments] = useState({});
   const [bulkEnvironment, setBulkEnvironment] = useState('');
+  const [originalPostmanCollection, setOriginalPostmanCollection] = useState(null);
+  const [bulkExecutionStatus, setBulkExecutionStatus] = useState(new Set());
   const dropdownRef = useRef(null);
 
   // Close dropdown when clicking outside
@@ -73,6 +75,10 @@ function App() {
     try {
       const text = await file.text();
       const json = JSON.parse(text);
+      
+      // Store original collection for updates
+      setOriginalPostmanCollection(json);
+      
       const items = json.item || [];
       
       const urls = items
@@ -114,6 +120,7 @@ function App() {
       setEditingIndex(null);
       setServiceEnvironments({});
       setBulkEnvironment('');
+      setBulkExecutionStatus(new Set());
       
       // Auto-detect and set default environment based on most common host
       const hosts = urls.map(url => {
@@ -285,7 +292,8 @@ function App() {
         headers: parsedHeaders
       };
 
-      setEndpoints(prev => [...prev, newEndpoint]);
+      const updatedEndpoints = [...endpoints, newEndpoint];
+      setEndpoints(updatedEndpoints);
       
       // Reset form
       setNewService({
@@ -520,14 +528,69 @@ function App() {
 
     const selectedIndices = Array.from(selectedRows);
     
-    for (const index of selectedIndices) {
-      const endpoint = endpoints[index];
-      if (endpoint) {
-        await runIndividualEndpoint(endpoint, index);
-        // Small delay between requests
-        await new Promise(resolve => setTimeout(resolve, 500));
-      }
+    // Set all selected endpoints as executing
+    setBulkExecutionStatus(new Set(selectedIndices));
+    
+    try {
+      // Execute all selected endpoints in parallel
+      const executionPromises = selectedIndices.map(index => {
+        const endpoint = endpoints[index];
+        if (endpoint) {
+          return runIndividualEndpoint(endpoint, index);
+        }
+        return Promise.resolve();
+      });
+      
+      // Wait for all executions to complete
+      await Promise.allSettled(executionPromises);
+      
+    } finally {
+      // Clear bulk execution status
+      setBulkExecutionStatus(new Set());
     }
+  };
+
+  // Function to update Postman collection when endpoints change
+  const updatePostmanCollection = (updatedEndpoints) => {
+    if (!originalPostmanCollection) return;
+
+    const updatedCollection = { ...originalPostmanCollection };
+    updatedCollection.item = updatedEndpoints.map(endpoint => ({
+      name: endpoint.name,
+      request: {
+        method: endpoint.method,
+        header: endpoint.headers || [],
+        body: endpoint.body ? { mode: 'raw', raw: endpoint.body } : undefined,
+        url: {
+          raw: endpoint.originalUrl,
+          protocol: endpoint.originalUrl.split('://')[0],
+          host: endpoint.originalUrl.split('://')[1]?.split('/')[0]?.split('.') || [],
+          path: endpoint.originalUrl.split('://')[1]?.split('/').slice(1) || []
+        },
+        auth: endpoint.auth
+      }
+    }));
+
+    return updatedCollection;
+  };
+
+  // Function to download updated Postman collection
+  const downloadUpdatedCollection = () => {
+    if (!originalPostmanCollection) {
+      alert('No Postman collection loaded to update.');
+      return;
+    }
+
+    const updatedCollection = updatePostmanCollection(endpoints);
+    const dataStr = JSON.stringify(updatedCollection, null, 2);
+    const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+
+    const exportFileDefaultName = `${updatedCollection.info?.name || 'updated-collection'}.postman_collection.json`;
+
+    const linkElement = document.createElement('a');
+    linkElement.setAttribute('href', dataUri);
+    linkElement.setAttribute('download', exportFileDefaultName);
+    linkElement.click();
   };
 
   // Edit modal functions
@@ -572,7 +635,7 @@ function App() {
       }
 
       // Update the endpoint
-      setEndpoints(prev => prev.map((ep, i) => {
+      const updatedEndpoints = endpoints.map((ep, i) => {
         if (i === editingIndex) {
           // Apply current environment to new URL
           let finalUrl = editFormData.url;
@@ -598,7 +661,9 @@ function App() {
           };
         }
         return ep;
-      }));
+      });
+
+      setEndpoints(updatedEndpoints);
 
       setShowEditModal(false);
       setEditingIndex(null);
@@ -735,12 +800,23 @@ function App() {
                     </select>
                   </div>
                 </div>
-                <button 
-                  className="btn-add-service"
-                  onClick={() => setShowAddForm(!showAddForm)}
-                >
-                  ➕ Add New Service
-                </button>
+                <div style={{ display: 'flex', gap: '10px' }}>
+                  <button 
+                    className="btn-add-service"
+                    onClick={() => setShowAddForm(!showAddForm)}
+                  >
+                    ➕ Add New Service
+                  </button>
+                  {originalPostmanCollection && (
+                    <button 
+                      className="btn-add-service"
+                      onClick={downloadUpdatedCollection}
+                      style={{ background: 'linear-gradient(135deg, #28a745 0%, #20c997 100%)' }}
+                    >
+                      📥 Download Updated Collection
+                    </button>
+                  )}
+                </div>
               </div>
 
               {/* Bulk Operations Bar */}
@@ -772,8 +848,9 @@ function App() {
                   <button 
                     className="bulk-action-btn execute"
                     onClick={handleBulkExecute}
+                    disabled={bulkExecutionStatus.size > 0}
                   >
-                    Execute Selected
+                    {bulkExecutionStatus.size > 0 ? '⏳ Executing...' : '⚡ Execute Selected (Parallel)'}
                   </button>
                   <button 
                     className="deselect-btn"
@@ -912,6 +989,7 @@ function App() {
                       );
                       const result = individualResults[originalIndex];
                       const isExecuting = executingEndpoint === originalIndex;
+                      const isBulkExecuting = bulkExecutionStatus.has(originalIndex);
                       const isSelected = selectedRows.has(originalIndex);
                       const currentEnv = serviceEnvironments[originalIndex] || selectedEnvironment;
                       
@@ -1017,11 +1095,11 @@ function App() {
                                 ✏️ Edit
                               </button>
                               <button
-                                className={`btn-execute ${isExecuting ? 'executing' : ''}`}
+                                className={`btn-execute ${isExecuting || isBulkExecuting ? 'executing' : ''}`}
                                 onClick={() => runIndividualEndpoint(endpoint, originalIndex)}
-                                disabled={isExecuting || !username || !password}
+                                disabled={isExecuting || isBulkExecuting || !username || !password}
                               >
-                                {isExecuting ? '⏳' : '▶️'}
+                                {isExecuting || isBulkExecuting ? '⏳' : '▶️'}
                               </button>
                             </div>
                           </td>
