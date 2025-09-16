@@ -14,11 +14,15 @@
   },
   "scripts": {
     "start": "react-scripts start",
+    "start:network": "set HOST=0.0.0.0&& react-scripts start",
     "build": "react-scripts build",
+    "build:local": "GENERATE_SOURCEMAP=false react-scripts build",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
-  "homepage": "https://congenial-adventure-jn27588.pages.github.io/DS-ApigeeUrlTester",
+  "homepage": "https://centurylink.github.io/DS-ApigeeUrlTester",
   "eslintConfig": {
     "extends": [
       "react-app",
