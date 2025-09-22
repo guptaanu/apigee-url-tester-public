@@ -1,12 +1,12 @@
 {
   "files": {
-    "main.css": "/DS-ApigeeUrlTester/static/css/main.10de219f.css",
-    "main.js": "/DS-ApigeeUrlTester/static/js/main.9ddb6136.js",
-    "static/js/206.9684ba93.chunk.js": "/DS-ApigeeUrlTester/static/js/206.9684ba93.chunk.js",
-    "index.html": "/DS-ApigeeUrlTester/index.html"
+    "main.css": "/apigee-url-tester-public/static/css/main.10de219f.css",
+    "main.js": "/apigee-url-tester-public/static/js/main.1ce7f749.js",
+    "static/js/206.9684ba93.chunk.js": "/apigee-url-tester-public/static/js/206.9684ba93.chunk.js",
+    "index.html": "/apigee-url-tester-public/index.html"
   },
   "entrypoints": [
     "static/css/main.10de219f.css",
-    "static/js/main.9ddb6136.js"
+    "static/js/main.1ce7f749.js"
   ]
 }
