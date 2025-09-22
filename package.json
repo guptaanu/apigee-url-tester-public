@@ -22,7 +22,7 @@
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
-  "homepage": "https://centurylink.github.io/apigee-url-tester-public",
+  "homepage": "https://guptaanu.github.io/apigee-url-tester-public",
   "eslintConfig": {
     "extends": [
       "react-app",
