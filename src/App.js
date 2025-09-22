@@ -1,3 +1,12 @@
+/*
+ * Apigee URL Tester
+ * Copyright (c) 2025 guptaanu
+ * Licensed under MIT License
+ * 
+ * This application is for testing Apigee API endpoints
+ * View-only access - Modification prohibited without permission
+ */
+
 import React, { useState, useEffect, useRef } from 'react';
 import './App.css';
 

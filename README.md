@@ -1,17 +1,19 @@
-# DS-ApigeeUrlTester
+# Apigee URL Tester
 
 A React-based web application for testing Apigee URLs from Postman collections with basic authentication support.
 
-## 🚀 Quick Access
+## 🚀 Live Application
 
-### Live Demo (Recommended)
-**Web Application**: [https://congenial-adventure-jn27588.pages.github.io/DS-ApigeeUrlTester/](https://congenial-adventure-jn27588.pages.github.io/DS-ApigeeUrlTester/)
+**Access the app**: [https://guptaanu.github.io/apigee-url-tester-public](https://guptaanu.github.io/apigee-url-tester-public)
 
 *Simply open the link above in your browser - no installation required!*
-*Last updated: August 26, 2025*
 
-### Developer Access
-**Repository**: [https://github.com/CenturyLink/DS-ApigeeUrlTester.git](https://github.com/CenturyLink/DS-ApigeeUrlTester.git)
+## 📋 Usage Terms
+
+- ✅ **View and Use**: Free to access and use the application
+- ❌ **No Forking**: Repository forking is disabled
+- ❌ **No Editing**: Code modification prohibited without permission
+- 📄 **License**: MIT License - view only
 
 ## Features
 
